@@ -68,10 +68,10 @@ export function ResultCard({
 						{imageUrl && !imageError ? (
 							<>
 								<img
-									className={
-										"max-w-60 max-h-60 rounded-md bg-(--bg-layer-1)" +
-										(imageLoaded ? "" : "hidden")
-									}
+									className={twMerge(
+										"max-w-60 max-h-60 rounded-md bg-(--bg-layer-1)",
+										!imageLoaded && "hidden",
+									)}
 									src={imageUrl}
 									alt={altText || title}
 									onError={() => setImageError(true)}
@@ -91,10 +91,10 @@ export function ResultCard({
 									}}
 								/>
 								<div
-									className={
-										"w-48 h-48 rounded-md bg-(--pulse) animate-pulse " +
-										(imageLoaded ? "hidden" : "")
-									}
+									className={twMerge(
+										"w-48 h-48 rounded-md bg-(--pulse) animate-pulse",
+										imageLoaded && "hidden",
+									)}
 								/>
 							</>
 						) : (
