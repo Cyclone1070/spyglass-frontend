@@ -19,9 +19,13 @@ Production runs on **Cloudflare Workers (Static Assets)**, not Pages.
 - API: `https://api-spyglass.hoangmai.dev`
 - Worker config: `wrangler.jsonc` — assets from `dist`, SPA fallback, custom domain
 
+Pushes to `main` deploy automatically via `.github/workflows/deploy.yml`. The workflow runs the tests, lint, and build, then runs `wrangler deploy` with the repository's Cloudflare secrets.
+
+For a local production build or a manual deployment:
+
 ```bash
 VITE_API_URL=https://api-spyglass.hoangmai.dev pnpm build
 pnpm run deploy
 ```
 
-`VITE_API_URL` is baked in at build time. `wrangler deploy` needs a `CLOUDFLARE_API_TOKEN` with Workers Scripts/Routes edit; the Worker name in the dashboard must match `spyglass-web`.
+`VITE_API_URL` is baked in at build time. The workflow supplies it explicitly because `.env.production` is not committed. `wrangler deploy` needs a `CLOUDFLARE_API_TOKEN` with Workers Scripts/Routes edit; the Worker name in the dashboard must match `spyglass-web`.
