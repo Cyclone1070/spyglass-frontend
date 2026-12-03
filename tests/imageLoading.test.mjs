@@ -9,7 +9,7 @@ test("keeps the image hidden while its placeholder is showing", async (t) => {
 	const vite = await createServer({
 		appType: "custom",
 		logLevel: "error",
-		server: { middlewareMode: true },
+		server: { middlewareMode: true, hmr: false },
 	});
 	t.after(() => vite.close());
 
