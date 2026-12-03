@@ -26,7 +26,7 @@ function Home() {
 					target="_blank"
 					rel="noopener noreferrer"
 				>
-					GitHub
+					Backend GitHub
 				</a>
 				<a
 					className={"text-(--accent) hover:underline"}

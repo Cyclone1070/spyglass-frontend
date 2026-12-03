@@ -4,7 +4,7 @@ Your one-stop search engine for safe and reliable free media on the internet. No
 
 Built with React, React Router, TypeScript, Vite, Tailwind CSS and Motion. Uses React Compiler for optimised performance.
 
-Visit [Spyglass Backend](https://github.com/Cyclone1070/spyglass-backend) to checkout the backend code.
+Visit [Spyglass Backend](https://github.com/Cyclone1070/spyglass) to checkout the backend code.
 
 **Live:** [spyglass.hoangmai.dev](https://spyglass.hoangmai.dev)
 

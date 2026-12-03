@@ -6,7 +6,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { MemoryRouter } from "react-router";
 import { createServer } from "vite";
 
-test("links to the frontend GitHub repository", async (t) => {
+test("links to the backend GitHub repository", async (t) => {
 	const vite = await createServer({
 		appType: "custom",
 		logLevel: "error",
@@ -24,9 +24,9 @@ test("links to the frontend GitHub repository", async (t) => {
 	);
 
 	const link = html.match(
-		/<a\b[^>]*href="https:\/\/github\.com\/Cyclone1070\/spyglass"[^>]*>GitHub<\/a>/,
+		/<a\b[^>]*href="https:\/\/github\.com\/Cyclone1070\/spyglass"[^>]*>Backend GitHub<\/a>/,
 	)?.[0];
-	assert.ok(link, "the home page should link to the Spyglass GitHub repo");
+	assert.ok(link, "the home page should link to the Spyglass backend repo");
 	assert.match(link, /\btarget="_blank"/);
 	assert.match(link, /\brel="noopener noreferrer"/);
 });
