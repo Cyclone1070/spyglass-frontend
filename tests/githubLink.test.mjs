@@ -24,7 +24,7 @@ test("links to the backend GitHub repository", async (t) => {
 	);
 
 	const link = html.match(
-		/<a\b[^>]*href="https:\/\/github\.com\/Cyclone1070\/spyglass"[^>]*>Backend GitHub<\/a>/,
+		/<a\b[^>]*href="https:\/\/github\.com\/Cyclone1070\/spyglass"[^>]*>GitHub<\/a>/,
 	)?.[0];
 	assert.ok(link, "the home page should link to the Spyglass backend repo");
 	assert.match(link, /\btarget="_blank"/);
