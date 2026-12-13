@@ -8,15 +8,20 @@ export function useStreamResults(query: string | null) {
     const [results, setResults] = useState<Result[]>([]);
     const [isLoading, setIsLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
+    const [activeQuery, setActiveQuery] = useState(query);
 
-    // Fetch the data stream from the server
-    useEffect(() => {
+    // Reset the previous query's state during render when the query changes.
+    if (query !== activeQuery) {
+        setActiveQuery(query);
         setResults([]);
         setIsLoading(true);
         setError(null);
+    }
+
+    // Fetch the data stream from the server
+    useEffect(() => {
         // Don't fetch if there's no query.
         if (!query) {
-            setIsLoading(false);
             return;
         }
 
@@ -130,7 +135,7 @@ export function useStreamResults(query: string | null) {
         };
     }, [query]); // The effect re-runs whenever the query or category changes.
 
-    return { results, isLoading, error };
+    return { results, isLoading: query ? isLoading : false, error };
 }
 
 function mergeSortedResults(prev: Result[], newResults: Result[]): Result[] {

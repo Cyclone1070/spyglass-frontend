@@ -1,13 +1,14 @@
 import { useEffect, useState } from "react";
 
 export function useIsMobile() {
-    const [isMobile, setIsMobile] = useState(false);
+    const [isMobile, setIsMobile] = useState(
+        () => window.matchMedia("(max-width: 768px)").matches,
+    );
 
     useEffect(() => {
         const mq = window.matchMedia("(max-width: 768px)");
         function handler(e: MediaQueryListEvent) { setIsMobile(e.matches) };
 
-        setIsMobile(mq.matches);
         mq.addEventListener("change", handler);
 
         return () => mq.removeEventListener("change", handler);
@@ -15,4 +16,3 @@ export function useIsMobile() {
 
     return isMobile;
 }
-
